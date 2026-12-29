@@ -32,9 +32,9 @@
   <div class="wrap">
     <a class="back" href="../projects.html">← All projects</a>
     <p class="eyebrow">Case study · Flask web application</p>
-    <h1>London Zoo: login &amp; registration</h1>
-    <p class="lead">A Flask app where users can register and log in, with pages generated dynamically from Jinja2 templates.</p>
-    <div class="case-meta"><div><b>Type</b><span>Web application</span></div><div><b>Stack</b><span>Python, Flask, Jinja2</span></div><div><b>Front end</b><span>HTML and CSS</span></div></div>
+    <h1>London Zoo: booking and login</h1>
+    <p class="lead">A Flask site with registration, login and a booking form, with data stored in an SQLite database and pages built from Jinja2 templates.</p>
+    <div class="case-meta"><div><b>Type</b><span>Web application</span></div><div><b>Stack</b><span>Python, Flask, Jinja2, SQLite</span></div><div><b>Front end</b><span>HTML and CSS</span></div></div>
   </div>
 </section>
 
@@ -42,14 +42,14 @@
   <div class="wrap split">
     <div class="reveal">
       <h2 style="font-size:1.6rem">The goal</h2>
-      <p>Build a complete sign-up and sign-in flow, from a registration form through to logging in, using server-side templates.</p>
+      <p>Build a working sign-up, sign-in and booking flow using server-side templates and a database.</p>
       <h2 style="font-size:1.6rem;margin-top:36px">My role</h2>
-      <p>I built the Flask routes, the Jinja2 templates for each page, and the HTML and CSS for the forms.</p>
+      <p>I wrote the Flask routes, the database calls, the input checks and the templates for each page.</p>
     </div>
     <div class="reveal">
       <h2 style="font-size:1.6rem">Tech stack</h2>
-      <ul class="chips" style="margin-bottom:36px"><li>Python</li><li>Flask</li><li>Jinja2</li><li>HTML</li><li>CSS</li></ul>
-     
+      <ul class="chips" style="margin-bottom:36px"><li>Python</li><li>Flask</li><li>Jinja2</li><li>SQLite</li><li>HTML</li><li>CSS</li></ul>
+      <div class="card"><h3>Limits and next steps</h3><p>This is a learning project, not a secure system. Passwords are hashed, but the secret key is still written in the code and debug mode is still on. Both should come from configuration before the app is hosted.</p><p>Registration does not stop two accounts using the same email address.</p><p>Bookings do not require a login, so anyone can book under any email address. The booking form also does not check the party size or whether the date has passed.</p></div>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@
   <div class="wrap">
     <p class="eyebrow reveal">How it works</p>
     <h2 class="reveal" style="margin-bottom:28px">The flow</h2>
-    <ol class="steps reveal"><li><strong>Register.</strong> A new visitor completes a registration form, which Flask processes on the server.</li><li><strong>Log in.</strong> A returning user signs in with the details they registered with.</li><li><strong>Render.</strong> Jinja2 templates generate each page dynamically from the data Flask passes in.</li></ol>
+    <ol class="steps reveal"><li><strong>Register.</strong> New users enter a first name, surname, email, username and password. The app checks that the email contains @ and a dot, that both names are at least 2 characters, that the password is at least 8 characters with a digit, and that the two passwords match. It then saves a hashed password, not the plain text.</li><li><strong>Log in.</strong> The app looks up the account by email and checks the password against the stored hash. On success it starts a session and opens the dashboard.</li><li><strong>Dashboard.</strong> The dashboard shows the user's first name, reward points and any bookings made under the logged-in email address.</li><li><strong>Book.</strong> The bookings page shows the current month as a calendar. The visitor picks a day, a time from a drop-down list, an email address and a party size. The app checks only that the name has at least 2 characters, then saves the booking to SQLite.</li></ol>
   </div>
 </section>
 
@@ -66,7 +66,7 @@
   <div class="wrap">
     <div class="card reveal" style="text-align:left">
       <h2 style="font-size:1.5rem">Code &amp; links</h2>
-      <div class="cta" style="margin-top:8px"><a class="btn" href="https://github.com/ryann-0101/Python-Flask-Project-London-Zoo" rel="noopener">View code on GitHub</a></div>
+      <div class="cta" style="margin-top:8px"><a class="btn" href="london-zoo-walkthrough.html" rel="noopener">Step-by-step walkthrough</a><a class="btn" href="https://github.com/ryann-0101/Python-Flask-Project-London-Zoo" rel="noopener">View code on GitHub</a></div>
     </div>
     <div class="cta" style="margin-top:36px"><a class="btn primary" href="../contact.html">Discuss a similar project</a></div>
   </div>

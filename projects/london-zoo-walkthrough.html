@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>London Zoo walkthrough · Ryan Nolan</title>
+  <meta name="description" content="Step-by-step walkthrough of the London Zoo Flask app: registration, login, booking and the dashboard, with screenshots.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;750;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../index.html">Ryan Nolan<span>.</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../skills.html">Skills</a>
+        <a href="../projects.html" class="active" aria-current="page">Projects</a>
+        <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../projects.html">← All projects</a>
+    <p class="eyebrow">London Zoo · Walkthrough</p>
+    <h1>Step through the London Zoo app</h1>
+    <p class="lead">The screens of a Flask web app with user accounts, a dashboard and a calendar for booking visits, shown in order from registration to logout.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:8px"><p style="margin:0"><strong>Demo data only.</strong> Every account and booking shown here was created for this walkthrough, and no real personal data is stored.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+<section class="walk-step"><p class="eyebrow">Step 01</p><h2>Home page</h2><p>The landing page introduces the zoo and links to the main sections from the top navigation. Visitors who are not logged in see a Login link in the header.</p><figure class="walk-fig"><img src="../assets/zoo-walkthrough/01-home.webp" alt="Home page of the zoo app" loading="lazy"><figcaption>Home page, desktop width.</figcaption></figure></section><section class="walk-step"><p class="eyebrow">Step 02</p><h2>Education and contact pages</h2><p>Two static pages sit alongside the home page: Education and Contact.</p><div class="walk-pair"><figure class="walk-fig"><img src="../assets/zoo-walkthrough/02-education.webp" alt="Education page" loading="lazy"><figcaption>Education page.</figcaption></figure><figure class="walk-fig"><img src="../assets/zoo-walkthrough/03-contact.webp" alt="Contact page" loading="lazy"><figcaption>Contact page.</figcaption></figure></div></section><section class="walk-step"><p class="eyebrow">Step 03</p><h2>Registration with validation</h2><p>The registration form checks its input on the server before it saves anything. Each check returns the form with a message explaining what to fix: the email must contain @ and a dot, both names must be at least 2 characters, the password must be at least 8 characters with a digit, and the two passwords must match.</p><div class="walk-pair"><figure class="walk-fig"><img src="../assets/zoo-walkthrough/04-register-error.webp" alt="Registration form after a short password" loading="lazy"><figcaption>A password under 8 characters is rejected, and the form is shown again.</figcaption></figure><figure class="walk-fig"><img src="../assets/zoo-walkthrough/05-register-filled.webp" alt="Registration form filled in" loading="lazy"><figcaption>The form filled in with valid details. Passwords are hashed before they are stored.</figcaption></figure></div></section><section class="walk-step"><p class="eyebrow">Step 04</p><h2>Login</h2><p>A successful registration sends the visitor to the login page. A wrong password, or an email that is not registered, shows the same message, so the form does not reveal which emails have accounts.</p><div class="walk-pair"><figure class="walk-fig"><img src="../assets/zoo-walkthrough/06-login-error.webp" alt="Login error message" loading="lazy"><figcaption>Wrong password: the same error message is used for unknown emails too.</figcaption></figure><figure class="walk-fig"><img src="../assets/zoo-walkthrough/07-dashboard-empty.webp" alt="Dashboard for a new user" loading="lazy"><figcaption>Correct login opens the dashboard. A new account has no bookings yet.</figcaption></figure></div></section><section class="walk-step"><p class="eyebrow">Step 05</p><h2>Booking a visit</h2><p>The bookings page shows the current month as a calendar. The visitor picks a day, a time, an email address and a party size, then submits the form. The email should match the login email, so the booking appears on the dashboard.</p><div class="walk-pair"><figure class="walk-fig"><img src="../assets/zoo-walkthrough/08-bookings-calendar.webp" alt="Bookings calendar" loading="lazy"><figcaption>The bookings calendar with the booking form underneath.</figcaption></figure><figure class="walk-fig"><img src="../assets/zoo-walkthrough/09-bookings-filled.webp" alt="Booking form filled in" loading="lazy"><figcaption>A completed booking form.</figcaption></figure></div><div style="margin-top:16px"><figure class="walk-fig"><img src="../assets/zoo-walkthrough/10-bookings-success.webp" alt="Booking confirmation" loading="lazy"><figcaption>After submitting, the page confirms the booking.</figcaption></figure></div></section><section class="walk-step"><p class="eyebrow">Step 06</p><h2>Dashboard with a booking</h2><p>The dashboard greets the user by first name, shows their reward points and lists their bookings with date, time and party size.</p><figure class="walk-fig"><img src="../assets/zoo-walkthrough/11-dashboard-booked.webp" alt="Dashboard with one booking" loading="lazy"><figcaption>The booking made in step 05 now appears under My Bookings.</figcaption></figure></section><section class="walk-step"><p class="eyebrow">Step 07</p><h2>Logout</h2><p>Logging out clears the session and returns the visitor to the home page. The dashboard redirects anyone who is not logged in back to the login page.</p><figure class="walk-fig"><img src="../assets/zoo-walkthrough/12-logged-out.webp" alt="Home page after logout" loading="lazy"><figcaption>Home page after logout.</figcaption></figure></section><section class="walk-step"><p class="eyebrow">Step 08</p><h2>Phone width</h2><p>The dashboard stacks into a single column on a narrow screen, so the bookings and quick links stay readable without sideways scrolling.</p><figure class="walk-fig walk-phone"><img src="../assets/zoo-walkthrough/13-dashboard-mobile.webp" alt="Dashboard at phone width" loading="lazy"><figcaption>Dashboard at 390px wide.</figcaption></figure></section>
+    <div class="card reveal" style="margin-top:56px">
+      <h2 style="font-size:1.5rem">Known limits</h2>
+      <ul>
+        <li>The calendar accepts dates that have already passed. There is no date check yet.</li>
+        <li>Bookings are matched to the dashboard by the email typed into the booking form, not by the logged-in account.</li>
+        <li>The data is stored in a local SQLite file, so it is reset when the app is moved to a new host.</li>
+      </ul>
+    </div>
+    <div class="cta" style="margin-top:36px"><a class="btn" href="london-zoo-login.html">Back to the London Zoo case study</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-wrap">
+    <span>© <span id="year">2026</span> Ryan Nolan · Greater London</span>
+    <div class="foot-links">
+      <a href="https://github.com/ryann-0101" rel="noopener">GitHub</a>
+      <a href="mailto:Ryannolan2804@outlook.com">Email</a>
+      <a href="../contact.html">Hire me</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

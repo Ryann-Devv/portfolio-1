@@ -31,10 +31,10 @@
 <section class="case-hero">
   <div class="wrap">
     <a class="back" href="../projects.html">← All projects</a>
-    <p class="eyebrow">Case study · T Level employer-set project</p>
-    <h1>Enlap Air: flight data analysis</h1>
-    <p class="lead">A Python application that uses Pandas to submit and retrieve flight data and maintenance reports from CSV files.</p>
-    <div class="case-meta"><div><b>Type</b><span>Employer-set project</span></div><div><b>Stack</b><span>Python, Pandas, Matplotlib</span></div><div><b>Data</b><span>CSV: flights and maintenance</span></div></div>
+    <p class="eyebrow">Case study · T Level Task 3 developing solution</p>
+    <h1>Enlap Air: passenger trends</h1>
+    <p class="lead">A menu-driven Python tool that loads daily passenger numbers from CSV, checks the data, and charts passenger trends by route.</p>
+    <div class="case-meta"><div><b>Type</b><span>Command-line data tool</span></div><div><b>Stack</b><span>Python, Pandas, Matplotlib</span></div><div><b>Data</b><span>CSV: daily passengers per route</span></div></div>
   </div>
 </section>
 
@@ -42,14 +42,14 @@
   <div class="wrap split">
     <div class="reveal">
       <h2 style="font-size:1.6rem">The goal</h2>
-      <p>Give the team a simple way to record flight data and maintenance reports, then pull them back out and analyse them without working through spreadsheets by hand.</p>
+      <p>Let someone check passenger numbers on each route, day by day, without working through the raw CSV by hand.</p>
       <h2 style="font-size:1.6rem;margin-top:36px">My role</h2>
-      <p>I designed and built the Python application, including the functions that submit records to CSV, retrieve them and run the analysis with Pandas.</p>
+      <p>I wrote the developing solution for this brief: loading and validating the data, the route menu, and the charts.</p>
     </div>
     <div class="reveal">
       <h2 style="font-size:1.6rem">Tech stack</h2>
       <ul class="chips" style="margin-bottom:36px"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>CSV files</li></ul>
-     
+      <div class="card"><h3>Limits and next steps</h3><p>Some menu inputs (the chart choice and the menu-or-exit choice) are converted to numbers without a check, so typing a letter stops the program.</p><p>The month label on the total-per-route chart is typed in, not read from the data.</p><p>The AM/PM comparison and busiest departure airport analysis from the later brief are not built in this version.</p></div>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@
   <div class="wrap">
     <p class="eyebrow reveal">How it works</p>
     <h2 class="reveal" style="margin-bottom:28px">The flow</h2>
-    <ol class="steps reveal"><li><strong>Submit.</strong> A user enters a flight record or a maintenance report through the application.</li><li><strong>Store.</strong> The record is written to a CSV file, so the data stays readable and easy to share.</li><li><strong>Retrieve.</strong> Records are loaded back with Pandas and filtered to the question being asked.</li><li><strong>Analyse.</strong> Summaries are charted with Matplotlib so trends in flight and maintenance data are easy to see.</li></ol>
+    <ol class="steps reveal"><li><strong>Load and check.</strong> The program reads the CSV, then reports whether the dataset is empty and how many values are missing before any chart is drawn.</li><li><strong>Choose a route.</strong> Routes are listed with numbers. Picking one shows that route's daily passenger figures in a table.</li><li><strong>Chart it.</strong> A line chart shows daily passengers for the chosen route. A separate bar chart compares total passengers across all routes.</li><li><strong>Go again.</strong> After each view, the user can return to the menu or exit.</li></ol>
   </div>
 </section>
 

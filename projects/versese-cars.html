@@ -31,10 +31,10 @@
 <section class="case-hero">
   <div class="wrap">
     <a class="back" href="../projects.html">← All projects</a>
-    <p class="eyebrow">Case study · T Level employer-set project</p>
-    <h1>Versese Cars: rental data analysis</h1>
-    <p class="lead">A Python application that uses Pandas to submit and retrieve car rental data and maintenance reports from CSV files.</p>
-    <div class="case-meta"><div><b>Type</b><span>Employer-set project</span></div><div><b>Stack</b><span>Python, Pandas, Matplotlib</span></div><div><b>Data</b><span>CSV: rentals and maintenance</span></div></div>
+    <p class="eyebrow">Case study · T Level Task 4a submission</p>
+    <h1>Versese Cars: sales analysis</h1>
+    <p class="lead">A menu-driven Python tool that totals car sales by model, lets you pick a single model, and charts overall sales from CSV data.</p>
+    <div class="case-meta"><div><b>Type</b><span>Command-line data tool</span></div><div><b>Stack</b><span>Python, Pandas, Matplotlib</span></div><div><b>Data</b><span>CSV: sales records, two months</span></div></div>
   </div>
 </section>
 
@@ -42,14 +42,14 @@
   <div class="wrap split">
     <div class="reveal">
       <h2 style="font-size:1.6rem">The goal</h2>
-      <p>Help a car rental business keep its rental and maintenance records in one place and turn them into clear sales and fleet insights.</p>
+      <p>Give a sales team a quick way to see total sales for each model, and an overall chart, from the sales records.</p>
       <h2 style="font-size:1.6rem;margin-top:36px">My role</h2>
-      <p>I designed and built the Python application, including the input, retrieval and Pandas analysis functions.</p>
+      <p>I wrote the submitted version of the sales tool: the menus, input checks, sales totals and the chart.</p>
     </div>
     <div class="reveal">
       <h2 style="font-size:1.6rem">Tech stack</h2>
       <ul class="chips" style="margin-bottom:36px"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>CSV files</li></ul>
-      
+      <div class="card"><h3>Limits and next steps</h3><p>The brief also asked for trends in new and used car sales and for sales by salesperson. Those are not in this submitted version, so they are the next things to build.</p><p>Any menu number other than 1 or 2 prints an 'under construction' message.</p><p>The bar chart plots every row of the data instead of totals per model, which makes it hard to read.</p></div>
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@
   <div class="wrap">
     <p class="eyebrow reveal">How it works</p>
     <h2 class="reveal" style="margin-bottom:28px">The flow</h2>
-    <ol class="steps reveal"><li><strong>Submit.</strong> A user adds a car rental record or a maintenance report.</li><li><strong>Store.</strong> Each entry is saved to a CSV file, keeping the format simple and portable.</li><li><strong>Retrieve.</strong> The app reads the data back and selects the records a user asks for.</li><li><strong>Analyse.</strong> Pandas summarises the sales and fleet data, and Matplotlib charts the results.</li></ol>
+    <ol class="steps reveal"><li><strong>Menu.</strong> The user chooses between a total sales analysis and a sales graph. Input is checked before it is used.</li><li><strong>Totals.</strong> Total sales are shown for all models, or for one model picked from a numbered list.</li><li><strong>Chart.</strong> A bar chart shows overall sales from the CSV.</li></ol>
   </div>
 </section>
 
